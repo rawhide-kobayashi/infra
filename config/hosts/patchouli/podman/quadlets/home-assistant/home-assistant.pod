@@ -1,0 +1,8 @@
+[Pod]
+PodName=home-assistant
+ServiceName=home-assistant
+HostName=home-assistant
+Network=home-assistant-macvlan.network
+SubGIDMap=home-assistant-container
+SubUIDMap=home-assistant-container
+PodmanArgs=--mac-address 0e:a7:26:e9:9c:5a

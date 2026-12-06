@@ -1,0 +1,16 @@
+[Unit]
+Description=home-assistant server container
+
+[Container]
+Image=ghcr.io/home-assistant/home-assistant:stable
+ContainerName=home-assistant-server
+Mount=type=bind,src=/var/lib/containers/storage/volumes/home-assistant,dst=/config,chown=true
+Mount=type=bind,src=/etc/localtime,dst=/etc/localtime,ro
+Pod=home-assistant.pod
+
+[Service]
+Restart=always
+TimeoutStartSec=900
+
+[Install]
+WantedBy=multi-user.target default.target
