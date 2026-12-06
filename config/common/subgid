@@ -1,7 +1,6 @@
-kanidm:100000:65536
-hath:200000:65536
-uptime-kuma:300000:65536
+kanidm-container:100000:65536
+uptime-kuma-container:300000:65536
 immich-container:400000:65536
-navidrome:500000:65536
-audiomuse:600000:65536
-gitea:700000:65536
+navidrome-container:500000:65536
+audiomuse-container:600000:65536
+gitea-container:700000:65536
