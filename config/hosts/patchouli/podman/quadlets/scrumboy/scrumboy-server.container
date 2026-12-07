@@ -1,0 +1,15 @@
+[Unit]
+Description=scrumboy server container
+
+[Container]
+Image=ghcr.io/markrai/scrumboy:latest
+ContainerName=scrumboy-server
+Mount=type=bind,src=/var/lib/containers/storage/volumes/scrumboy,dst=/data,chown=true
+Pod=scrumboy.pod
+
+[Service]
+Restart=always
+TimeoutStartSec=900
+
+[Install]
+WantedBy=multi-user.target default.target

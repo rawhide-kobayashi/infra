@@ -1,0 +1,8 @@
+[Pod]
+PodName=scrumboy
+ServiceName=scrumboy
+HostName=scrumboy
+Network=scrumboy-macvlan.network
+SubGIDMap=scrumboy-container
+SubUIDMap=scrumboy-container
+PodmanArgs=--mac-address 02:7f:df:fc:88:8f

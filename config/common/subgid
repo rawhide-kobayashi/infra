@@ -5,3 +5,4 @@ navidrome-container:500000:65536
 audiomuse-container:600000:65536
 gitea-container:700000:65536
 home-assistant-container:800000:65536
+scrumboy-container:800000:65536
