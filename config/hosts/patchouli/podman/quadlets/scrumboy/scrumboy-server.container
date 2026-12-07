@@ -8,7 +8,7 @@ Mount=type=bind,src=/var/lib/containers/storage/volumes/scrumboy,dst=/data,chown
 Pod=scrumboy.pod
 
 #Env
-Environment=SCRUMBOY_OIDC_ISSUER=https://idm.neetworks-auth.com/oauth2/openid/scrumboy/.well-known/openid-configuration
+Environment=SCRUMBOY_OIDC_ISSUER=https://idm.neetworks-auth.com/oauth2/openid/scrumboy
 Environment=SCRUMBOY_OIDC_CLIENT_ID=scrumboy
 Environment=SCRUMBOY_OIDC_REDIRECT_URL=https://scrumboy.neet.works/api/auth/oidc/callback
 Secret=scrumboy-oidc-secret,type=env,target=SCRUMBOY_OIDC_CLIENT_SECRET
