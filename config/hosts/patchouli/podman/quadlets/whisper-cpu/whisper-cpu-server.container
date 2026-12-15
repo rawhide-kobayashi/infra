@@ -10,8 +10,8 @@ Pod=whisper-cpu.pod
 #Env
 Environment=WYO_WHISPER_LANGUAGE=en
 Environment=WYO_WHISPER_ZEROCONF=faster-whisper-cpu
-Environment=WYO_WHISPER_HASS_API=https://home-assistant.neet.works/api
-Secret=hass-whisper-cpu-api,type=env,target=WYO_WHISPER_HASS_TOKEN
+# Environment=WYO_WHISPER_HASS_API=https://home-assistant.neet.works/api
+# Secret=hass-whisper-cpu-api,type=env,target=WYO_WHISPER_HASS_TOKEN
 
 HealthCmd=["/usr/src/.venv/bin/python3", "-m", "wyoming_faster_whisper.health_check", "--uri", "tcp://127.0.0.1:10400"]
 HealthStartPeriod=3m
