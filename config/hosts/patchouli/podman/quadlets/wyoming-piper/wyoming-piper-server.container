@@ -8,7 +8,7 @@ Mount=type=bind,src=/var/lib/containers/storage/volumes/wyoming-piper,dst=/data,
 Pod=wyoming-piper.pod
 
 #Env
-Environment=WYOMING_PIPER_ARGS="--voice en_US-hfc_female-medium"
+Environment=WYOMING_PIPER_ARGS="--voice en_US-hfc_female-medium --zeroconf wyoming-piper-cpu"
 
 HealthCmd=["/usr/src/.venv/bin/python3", "-m", "wyoming_piper.health_check", "--uri", "tcp://127.0.0.1:10300"]
 HealthStartPeriod=3m
