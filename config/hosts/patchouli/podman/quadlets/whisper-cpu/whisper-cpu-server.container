@@ -1,0 +1,27 @@
+[Unit]
+Description=whisper-cpu server container
+
+[Container]
+Image=docker.io/rhasspy/wyoming-whisper:3.12.0
+ContainerName=whisper-cpu-server
+Mount=type=bind,src=/var/lib/containers/storage/volumes/whisper-cpu,dst=/data,chown=true
+Pod=whisper-cpu.pod
+
+#Env
+Environment=WYO_WHISPER_LANGUAGE=en
+Environment=WYO_WHISPER_HASS_API=https://home-assistant.neet.works/api
+Secret=hass-whisper-cpu-api,type=env,target=WYO_WHISPER_HASS_TOKEN
+
+HealthCmd=["/usr/src/.venv/bin/python3", "-m", "wyoming_faster_whisper.health_check", "--uri", "tcp://127.0.0.1:10400"]
+HealthStartPeriod=3m
+HealthInterval=10s
+HealthTimeout=30s
+HealthRetries=10
+Notify=healthy
+
+[Service]
+Restart=always
+TimeoutStartSec=900
+
+[Install]
+WantedBy=multi-user.target default.target

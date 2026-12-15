@@ -6,3 +6,5 @@ audiomuse-container:600000:65536
 gitea-container:700000:65536
 home-assistant-container:800000:65536
 scrumboy-container:800000:65536
+whisper-cpu-container:900000:65536
+wyoming-piper-container:1000000:65536

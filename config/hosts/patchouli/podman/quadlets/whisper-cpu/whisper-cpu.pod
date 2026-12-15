@@ -1,0 +1,8 @@
+[Pod]
+PodName=whisper-cpu
+ServiceName=whisper-cpu
+HostName=whisper-cpu
+Network=whisper-cpu-macvlan.network
+SubGIDMap=whisper-cpu-container
+SubUIDMap=whisper-cpu-container
+PodmanArgs=--mac-address 02:b5:06:14:73:23

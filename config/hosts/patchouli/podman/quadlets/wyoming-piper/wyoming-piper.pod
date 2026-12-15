@@ -1,0 +1,8 @@
+[Pod]
+PodName=wyoming-piper
+ServiceName=wyoming-piper
+HostName=wyoming-piper
+Network=wyoming-piper-macvlan.network
+SubGIDMap=wyoming-piper-container
+SubUIDMap=wyoming-piper-container
+PodmanArgs=--mac-address 02:49:c7:30:c0:2d
