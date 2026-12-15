@@ -1,3 +1,7 @@
+[Unit]
+Requires=kanidm-unixd.service
+After=kanidm-unixd.service
+
 [Pod]
 PodName=home-assistant
 ServiceName=home-assistant
