@@ -1,0 +1,38 @@
+port = 14514              # HTTP control plane (loopback only)
+interval_ms = 1000        # control tick / PID dt (200–10000)
+sensor = "core"           # core | hotspot | memory | board | max
+                          # (ThermChannel readings decode at 1/256 °C on
+                          # Pascal+; the legacy integer sensor is the fallback)
+gpus = "0"              # "all" or a list: [0] / "0,1"
+mode = "pid"              # startup mode: auto | pid | manual
+manual_percent = 50       # pinned duty for mode = "manual"
+loop_kind = "fan_temp"    # active loop: fan_temp | freq_temp | freq_power
+read_fail_reset = 3       # consecutive read failures → restore driver control
+watchdog_timeout_s = 30   # heartbeat staleness → watchdog restore
+
+[pid]
+target_c = 50.0           # setpoint (30–110)
+kp = 2.0                  # fan % per °C of error
+ki = 0.05                 # fan % per °C·s of accumulated error
+kd = 0.0                  # fan % per °C/s of temperature slope
+base_percent = 40.0       # feed-forward duty (see tuning guide)
+min_percent = 0.0
+max_percent = 100.0
+emergency_delta_c = 12.0  # target+12 °C forces 100% duty (2 °C exit hysteresis)
+idle_delta_c = 4.0        # ≤ target−4 °C forces min duty (fan stop); 0 = off
+
+[freq]                    # frequency-lock loops (freq_temp / freq_power)
+target = 75.0             # freq_temp: °C · freq_power: W
+kp = 3.0                  # %restriction per unit error (freq_power: ~1.0)
+ki = 0.05
+kd = 0.0                  # freq_power: start at 0.05 (plant is near-direct)
+base_percent = 0.0        # restriction feed-forward seed (%)
+min_percent = 0.0         # 0 = cap fully open
+max_percent = 100.0       # 100 = deepest cap
+idle_delta = 8.0          # sensor below target−delta → cap fully open
+emergency_delta = 15.0    # sensor above target+delta → deepest cap
+temp_guard_c = 90.0       # freq_power: core temp ≥ guard → deepest cap (0 = off)
+min_mhz = 300             # deepest allowed cap (MHz)
+max_mhz = 0               # cap ceiling; 0 = auto-detect (see below)
+write_deadband_percent = 1.0  # skip writes within ±1 % of the duty on the wire (anti-chatter)
+adaptive_base = true      # learn base_percent online from the integral (see below)

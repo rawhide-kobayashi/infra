@@ -1,0 +1,13 @@
+[Unit]
+Description=NVOC closed-loop GPU thermal control (fan PID)
+Documentation=https://github.com/nvoc/nvoc/tree/main/srv
+After=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/nvoc-srv --foreground --config /etc/nvoc/nvoc-srv.toml
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

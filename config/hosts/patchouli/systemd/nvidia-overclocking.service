@@ -1,0 +1,23 @@
+[Unit]
+Description=NVOC GPU Configuration Service
+Wants=systemd-udev-settle.service
+After=local-fs.target systemd-udev-settle.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=no
+ExecStartPre=/bin/sh -c 'for i in $(seq 1 30); do [ -e /dev/nvidiactl ] && exit 0; sleep 1; done; echo "/dev/nvidiactl did not appear in time" >&2; exit 1'
+ExecStart=/usr/local/bin/nvoc-cli set-public-tgp-percent --gpu 2 112
+ExecStart=/usr/local/bin/nvoc-cli set-public-vftable-point-offset --gpu 2 --import-csv /etc/nvoc/2080-A.csv
+ExecStart=/usr/local/bin/nvoc-cli set-pstate-global-freq-offset --domain mem --gpu 2 950
+ExecStart=/usr/local/bin/nvoc-cli set-public-tgp-percent --gpu 3 112
+ExecStart=/usr/local/bin/nvoc-cli set-public-vftable-point-offset --gpu 3 --import-csv /etc/nvoc/2080-B.csv
+ExecStart=/usr/local/bin/nvoc-cli set-pstate-global-freq-offset --domain mem --gpu 3 950
+ExecStart=/usr/local/bin/nvoc-cli set-public-tgp-percent --gpu 1 111
+ExecStart=/usr/local/bin/nvoc-cli set-public-vftable-point-offset --gpu 1 --import-csv /etc/nvoc/3060.csv
+ExecStart=/usr/local/bin/nvoc-cli set-pstate-global-freq-offset --domain mem --gpu 1 800
+ExecStart=/usr/local/bin/nvoc-cli set-pstate-global-freq-offset --domain mem --gpu 0 3000
+ExecStart=/usr/local/bin/nvoc-cli set-pstate-global-freq-offset --domain core --gpu 0 400
+
+[Install]
+WantedBy=multi-user.target

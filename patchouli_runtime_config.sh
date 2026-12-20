@@ -48,6 +48,13 @@ echo "Install samba configuration..."
 install -vm644 config/hosts/patchouli/samba/smb.conf /etc/samba/smb.conf
 systemctl restart smb
 
+echo "Install systemd units..."
+install -vm644 config/hosts/patchouli/systemd/* /etc/systemd/system/
+systemctl daemon-reload
+
+echo "Install NVOC config files..."
+install -vm644 config/hosts/patchouli/nvoc/* /etc/nvoc/
+
 echo "Install zrepl configuration..."
 rm -rfv /etc/zrepl/jobs.d/*
 install -vm644 config/hosts/patchouli/zrepl/jobs.d/* /etc/zrepl/jobs.d/
