@@ -55,6 +55,7 @@ if ! git diff --quiet @{1} HEAD -- config/common/; then
         echo "Copying subuid/gid file..."
         install -vm644 config/common/subuid /etc/subuid
         install -vm644 config/common/subgid /etc/subgid
+        podman system migrate
     fi
 fi
 
