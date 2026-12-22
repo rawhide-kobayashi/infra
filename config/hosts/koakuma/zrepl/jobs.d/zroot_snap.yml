@@ -1,3 +1,22 @@
+- name: "koakuma zroot source"
+  type: source
+  client_keys:
+    - "koakuma.gensoukyou.neet.works"
+    - "patchouli.gensoukyou.neet.works"
+  datasets:
+    - pattern: "zroot"
+      recursive: true
+  send:
+    raw: false
+    backup_properties: true
+    compressed: true
+    large_blocks: true
+    embedded_data: true
+  snapshotting:
+    type: "manual"
+  pruning:
+    concurrency: 1
+
 - name: "zroot snapshots - koakuma - frequently"
   type: snap
   datasets:
@@ -92,22 +111,3 @@
       - type: last_n
         regex: '^zrepl_monthly_.*'
         count: 2
-
-- name: "koakuma zroot fanout"
-  type: source
-  client_keys:
-    - "koakuma.gensoukyou.neet.works"
-    - "patchouli.gensoukyou.neet.works"
-  datasets:
-    - pattern: "zroot"
-      recursive: true
-  send:
-    raw: false
-    backup_properties: true
-    compressed: true
-    large_blocks: true
-    embedded_data: true
-  snapshotting:
-    type: "manual"
-  pruning:
-    concurrency: 1

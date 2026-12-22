@@ -2,14 +2,12 @@
   type: "pull"
   connect:
     type: "http"
-    server: "https://10gdedi.gensoukyou.neet.works:13493"
-    listener_name: "patchouli zroot fanout"
+    server: "https://10gdedi.patchouli.gensoukyou.neet.works:13493"
+    listener_name: "patchouli scratch source"
     client_identity: "koakuma.gensoukyou.neet.works"
   cron: "22 * * * *"
   root_fs: "koumakan/backups/patchouli/scratchbackup"
   recv:
-    execpipe:
-    - [ "unzstd" ]
     properties:
       override: {
         "canmount": "noauto"

@@ -49,14 +49,12 @@
   type: "pull"
   connect:
     type: "http"
-    server: "https://patchouli.gensoukyou.neet.works:13493"
+    server: "https://10gdedi.patchouli.gensoukyou.neet.works:13493"
     listener_name: "patchouli zroot source"
     client_identity: "koakuma.gensoukyou.neet.works"
   cron: "25 * * * *"
   root_fs: "koumakan/backups/patchouli/rootbackup"
   recv:
-    execpipe:
-    - [ "unzstd" ]
     properties:
       override: {
         "canmount": "noauto"

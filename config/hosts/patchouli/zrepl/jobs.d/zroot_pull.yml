@@ -50,13 +50,11 @@
   connect:
     type: "http"
     server: "https://patchouli.gensoukyou.neet.works:13493"
-    listener_name: "patchouli zroot fanout"
+    listener_name: "patchouli zroot source"
     client_identity: "patchouli.gensoukyou.neet.works"
   cron: "38 * * * *"
   root_fs: "shelf/backups/local/patchouli"
   recv:
-    execpipe:
-    - [ "unzstd" ]
     properties:
       override: {
         "canmount": "noauto"
