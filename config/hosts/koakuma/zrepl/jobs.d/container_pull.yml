@@ -12,7 +12,7 @@
     - [ "unzstd" ]
     properties:
       override: {
-        "canmount": "no"
+        "canmount": "off"
       }
     placeholder:
       encryption: off
