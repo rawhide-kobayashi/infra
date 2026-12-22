@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-HOSTNAME=cat /etc/hostname
+HOSTNAME=$(cat /etc/hostname)
 
 if ! git diff --quiet @{1} HEAD -- config/common/; then
     if ! git diff --quiet @{1} HEAD -- config/common/cmdline.d/; then
