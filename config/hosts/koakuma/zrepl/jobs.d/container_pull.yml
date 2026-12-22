@@ -1,0 +1,46 @@
+- name: "patchouli containers to koakuma"
+  type: "pull"
+  connect:
+    type: "http"
+    server: "https://10gdedi.gensoukyou.neet.works:13493"
+    listener_name: "patchouli container source"
+    client_identity: "koakuma.gensoukyou.neet.works"
+  cron: "11 * * * *"
+  root_fs: "koumakan/backups/patchouli/containerbackup"
+  recv:
+    execpipe:
+    - [ "unzstd" ]
+    properties:
+      override: {
+        "canmount": "noauto"
+      }
+    placeholder:
+      encryption: off
+  replication:
+    concurrency:
+      steps: 1
+      size_estimates: 8
+  pruning:
+    concurrency: 1
+    keep_sender:
+      - type: regex
+        regex: '.*'
+    keep_receiver:
+      - type: regex
+        negate: true
+        regex: '^zrepl_.*'
+      - type: last_n
+        regex: '^zrepl_frequently_.*'
+        count: 1728
+      - type: last_n
+        regex: '^zrepl_hourly_.*'
+        count: 336
+      - type: last_n
+        regex: '^zrepl_daily_.*'
+        count: 28
+      - type: last_n
+        regex: '^zrepl_weekly_.*'
+        count: 8
+      - type: last_n
+        regex: '^zrepl_monthly_.*'
+        count: 4

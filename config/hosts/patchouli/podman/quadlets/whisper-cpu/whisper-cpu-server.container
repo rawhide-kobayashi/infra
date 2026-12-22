@@ -2,7 +2,7 @@
 Description=whisper-cpu server container
 
 [Container]
-Image=docker.io/rhasspy/wyoming-whisper:3.12.0
+Image=docker.io/rhasspy/wyoming-whisper:3.13.0
 ContainerName=whisper-cpu-server
 Mount=type=bind,src=/var/lib/containers/storage/volumes/whisper-cpu,dst=/data,chown=true
 Pod=whisper-cpu.pod

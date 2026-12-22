@@ -2,7 +2,7 @@
 Description=home-assistant server container
 
 [Container]
-Image=ghcr.io/home-assistant/home-assistant:2026.12.2
+Image=ghcr.io/home-assistant/home-assistant:2026.12.3
 ContainerName=home-assistant-server
 Mount=type=bind,src=/var/lib/containers/storage/volumes/home-assistant,dst=/config,chown=true
 Mount=type=bind,src=/etc/localtime,dst=/etc/localtime,ro

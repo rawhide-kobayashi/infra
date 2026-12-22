@@ -2,7 +2,7 @@
 Description=wyoming-piper server container
 
 [Container]
-Image=docker.io/rhasspy/wyoming-piper:2.5.6
+Image=docker.io/rhasspy/wyoming-piper:2.5.7
 ContainerName=wyoming-piper-server
 Mount=type=bind,src=/var/lib/containers/storage/volumes/wyoming-piper,dst=/data,chown=true
 Pod=wyoming-piper.pod

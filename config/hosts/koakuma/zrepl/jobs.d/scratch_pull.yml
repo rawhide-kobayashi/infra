@@ -1,12 +1,12 @@
-- name: "mamizou zroot to koakuma"
+- name: "scratch to koakuma"
   type: "pull"
   connect:
     type: "http"
-    server: "https://mamizou.gensoukyou.neet.works:13493"
-    listener_name: "mamizou zroot fanout"
+    server: "https://10gdedi.gensoukyou.neet.works:13493"
+    listener_name: "patchouli zroot fanout"
     client_identity: "koakuma.gensoukyou.neet.works"
-  cron: "25 * * * *"
-  root_fs: "koumakan/backups/mamizou"
+  cron: "22 * * * *"
+  root_fs: "koumakan/backups/patchouli/scratchbackup"
   recv:
     execpipe:
     - [ "unzstd" ]
@@ -28,7 +28,13 @@
     keep_receiver:
       - type: regex
         negate: true
-        regex: '^zrepl_'
-      - type: grid
-        grid: 1x48h(keep=all) | 168x1h | 14x1d | 4x1w
-        regex: '^zrepl_'
+        regex: '^zrepl_.*'
+      - type: last_n
+        regex: '^zrepl_hourly_.*'
+        count: 168
+      - type: last_n
+        regex: '^zrepl_daily_.*'
+        count: 14
+      - type: last_n
+        regex: '^zrepl_weekly_.*'
+        count: 4

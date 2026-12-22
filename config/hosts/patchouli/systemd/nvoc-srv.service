@@ -1,7 +1,8 @@
 [Unit]
 Description=NVOC closed-loop GPU thermal control (fan PID)
 Documentation=https://github.com/nvoc/nvoc/tree/main/srv
-After=multi-user.target
+Requires=nvidia-overclocking.service
+After=nvidia-overclocking.service
 
 [Service]
 Type=simple
