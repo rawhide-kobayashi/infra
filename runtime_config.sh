@@ -114,7 +114,7 @@ if ! git diff --quiet @{1} HEAD -- config/hosts/$HOSTNAME/zrepl/; then
     systemctl restart zrepl
 fi
 
-if ! git diff --quiet @{1} HEAD -- config/hosts/$HOSTNAME/networkd/; then
+if ! git diff --quiet @{1} HEAD -- config/hosts/$HOSTNAME/podman/quadlets/; then
     echo "Copying quadlets..."
     rm -rfv /etc/containers/systemd/*
     cp -rv config/hosts/$HOSTNAME/podman/quadlets/* /etc/containers/systemd/
@@ -123,7 +123,7 @@ if ! git diff --quiet @{1} HEAD -- config/hosts/$HOSTNAME/networkd/; then
     systemctl daemon-reload
 fi
 
-if ! git diff --quiet @{1} HEAD -- config/hosts/$HOSTNAME/networkd/; then
+if ! git diff --quiet @{1} HEAD -- config/hosts/$HOSTNAME/podman/config/kanidm/server.toml; then
     echo "Copying kanidm config..."
     install -vm640 -o100000 -g101000 config/hosts/$HOSTNAME/podman/config/kanidm/server.toml /var/lib/containers/storage/volumes_zroot/kanidm/
 fi
