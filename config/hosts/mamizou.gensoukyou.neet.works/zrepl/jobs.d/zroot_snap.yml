@@ -12,6 +12,8 @@
     compressed: true
     large_blocks: true
     embedded_data: true
+    execpipe:
+      - [ "zstd", "-3" ]
   snapshotting:
     type: "manual"
   pruning:
