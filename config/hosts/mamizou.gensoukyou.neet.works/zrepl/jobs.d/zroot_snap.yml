@@ -1,0 +1,113 @@
+- name: "mamizou zroot source"
+  type: source
+  client_keys:
+    - "koakuma.gensoukyou.neet.works"
+    - "patchouli.gensoukyou.neet.works"
+  datasets:
+    - pattern: "zroot"
+      recursive: true
+  send:
+    raw: false
+    backup_properties: true
+    compressed: true
+    large_blocks: true
+    embedded_data: true
+  snapshotting:
+    type: "manual"
+  pruning:
+    concurrency: 1
+
+- name: "zroot snapshots - mamizou - frequently"
+  type: snap
+  datasets:
+    - pattern: "zroot"
+      recursive: true
+  snapshotting:
+    type: cron
+    cron: "0/5 * * * *"
+    prefix: zrepl_frequently_
+    timestamp_format: human
+  pruning:
+    keep:
+      - type: regex
+        negate: true
+        regex: '^zrepl_frequently_.*'
+      - type: last_n
+        regex: '^zrepl_frequently_.*'
+        count: 864
+
+- name: "zroot snapshots - mamizou - hourly"
+  type: snap
+  datasets:
+    - pattern: "zroot"
+      recursive: true
+  snapshotting:
+    type: cron
+    cron: "0 * * * *"
+    prefix: zrepl_hourly_
+    timestamp_format: human
+  pruning:
+    keep:
+      - type: regex
+        negate: true
+        regex: '^zrepl_hourly_.*'
+      - type: last_n
+        regex: '^zrepl_hourly_.*'
+        count: 168
+
+- name: "zroot snapshots - mamizou - daily"
+  type: snap
+  datasets:
+    - pattern: "zroot"
+      recursive: true
+  snapshotting:
+    type: cron
+    cron: "0 4 * * *"
+    prefix: zrepl_daily_
+    timestamp_format: human
+  pruning:
+    keep:
+      - type: regex
+        negate: true
+        regex: '^zrepl_daily_.*'
+      - type: last_n
+        regex: '^zrepl_daily_.*'
+        count: 14
+
+- name: "zroot snapshots - mamizou - weekly"
+  type: snap
+  datasets:
+    - pattern: "zroot"
+      recursive: true
+  snapshotting:
+    type: cron
+    cron: "0 4 * * 6"
+    prefix: zrepl_weekly_
+    timestamp_format: human
+  pruning:
+    keep:
+      - type: regex
+        negate: true
+        regex: '^zrepl_weekly_.*'
+      - type: last_n
+        regex: '^zrepl_weekly_.*'
+        count: 4
+
+- name: "zroot snapshots - mamizou - monthly"
+  type: snap
+  datasets:
+    - pattern: "zroot"
+      recursive: true
+  snapshotting:
+    type: cron
+    cron: "0 4 28 * *"
+    prefix: zrepl_monthly_
+    timestamp_format: human
+  pruning:
+    keep:
+      - type: regex
+        negate: true
+        regex: '^zrepl_monthly_.*'
+      - type: last_n
+        regex: '^zrepl_monthly_.*'
+        count: 2
