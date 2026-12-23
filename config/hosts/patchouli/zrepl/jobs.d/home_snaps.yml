@@ -1,0 +1,136 @@
+- name: "patchouli home source"
+  type: source
+  client_keys:
+    - "koakuma.gensoukyou.neet.works"
+  datasets:
+    - pattern: "shelf/homes"
+      recursive: true
+    - pattern: "*/Hydrus_Network"
+      exclude: true
+      recursive: true
+      shell: true
+  send:
+    raw: false
+    backup_properties: true
+    compressed: true
+    large_blocks: true
+    embedded_data: true
+  snapshotting:
+    type: "manual"
+  pruning:
+    concurrency: 1
+
+- name: "home snapshots - patchouli - frequently"
+  type: snap
+  datasets:
+    - pattern: "shelf/homes"
+      recursive: true
+    - pattern: "*/Hydrus_Network"
+      exclude: true
+      recursive: true
+      shell: true
+  snapshotting:
+    type: cron
+    cron: "0/5 * * * *"
+    prefix: zrepl_frequently_
+    timestamp_format: human
+  pruning:
+    keep:
+      - type: regex
+        negate: true
+        regex: '^zrepl_frequently_.*'
+      - type: last_n
+        regex: '^zrepl_frequently_.*'
+        count: 864
+
+- name: "home snapshots - patchouli - hourly"
+  type: snap
+  datasets:
+    - pattern: "shelf/homes"
+      recursive: true
+    - pattern: "*/Hydrus_Network"
+      exclude: true
+      recursive: true
+      shell: true
+  snapshotting:
+    type: cron
+    cron: "0 * * * *"
+    prefix: zrepl_hourly_
+    timestamp_format: human
+  pruning:
+    keep:
+      - type: regex
+        negate: true
+        regex: '^zrepl_hourly_.*'
+      - type: last_n
+        regex: '^zrepl_hourly_.*'
+        count: 168
+
+- name: "home snapshots - patchouli - daily"
+  type: snap
+  datasets:
+    - pattern: "shelf/homes"
+      recursive: true
+    - pattern: "*/Hydrus_Network"
+      exclude: true
+      recursive: true
+      shell: true
+  snapshotting:
+    type: cron
+    cron: "0 4 * * *"
+    prefix: zrepl_daily_
+    timestamp_format: human
+  pruning:
+    keep:
+      - type: regex
+        negate: true
+        regex: '^zrepl_daily_.*'
+      - type: last_n
+        regex: '^zrepl_daily_.*'
+        count: 14
+
+- name: "home snapshots - patchouli - weekly"
+  type: snap
+  datasets:
+    - pattern: "shelf/homes"
+      recursive: true
+    - pattern: "*/Hydrus_Network"
+      exclude: true
+      recursive: true
+      shell: true
+  snapshotting:
+    type: cron
+    cron: "0 4 * * 6"
+    prefix: zrepl_weekly_
+    timestamp_format: human
+  pruning:
+    keep:
+      - type: regex
+        negate: true
+        regex: '^zrepl_weekly_.*'
+      - type: last_n
+        regex: '^zrepl_weekly_.*'
+        count: 4
+
+- name: "home snapshots - patchouli - monthly"
+  type: snap
+  datasets:
+    - pattern: "shelf/homes"
+      recursive: true
+    - pattern: "*/Hydrus_Network"
+      exclude: true
+      recursive: true
+      shell: true
+  snapshotting:
+    type: cron
+    cron: "0 4 28 * *"
+    prefix: zrepl_monthly_
+    timestamp_format: human
+  pruning:
+    keep:
+      - type: regex
+        negate: true
+        regex: '^zrepl_monthly_.*'
+      - type: last_n
+        regex: '^zrepl_monthly_.*'
+        count: 2

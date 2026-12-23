@@ -1,0 +1,58 @@
+- name: "patchouli hydrus source"
+  type: source
+  client_keys:
+    - "koakuma.gensoukyou.neet.works"
+  datasets:
+    - pattern: "*/Hydrus_Network"
+      recursive: true
+      shell: true
+  send:
+    raw: false
+    backup_properties: true
+    compressed: true
+    large_blocks: true
+    embedded_data: true
+  snapshotting:
+    type: "manual"
+  pruning:
+    concurrency: 1
+
+- name: "hydrus snapshots - patchouli - hourly"
+  type: snap
+  datasets:
+    - pattern: "*/Hydrus_Network"
+      recursive: true
+      shell: true
+  snapshotting:
+    type: cron
+    cron: "0 * * * *"
+    prefix: zrepl_hourly_
+    timestamp_format: human
+  pruning:
+    keep:
+      - type: regex
+        negate: true
+        regex: '^zrepl_hourly_.*'
+      - type: last_n
+        regex: '^zrepl_hourly_.*'
+        count: 48
+
+- name: "hydrus snapshots - patchouli - daily"
+  type: snap
+  datasets:
+    - pattern: "*/Hydrus_Network"
+      recursive: true
+      shell: true
+  snapshotting:
+    type: cron
+    cron: "0 4 * * *"
+    prefix: zrepl_daily_
+    timestamp_format: human
+  pruning:
+    keep:
+      - type: regex
+        negate: true
+        regex: '^zrepl_daily_.*'
+      - type: last_n
+        regex: '^zrepl_daily_.*'
+        count: 7
