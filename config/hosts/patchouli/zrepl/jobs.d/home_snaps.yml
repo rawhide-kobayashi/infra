@@ -5,10 +5,8 @@
   datasets:
     - pattern: "shelf/homes"
       recursive: true
-    - pattern: "*/Hydrus_Network"
+    - pattern: "shelf/homes/6414d3de-8970-4231-a0a5-61071538c2fd/Apps/Hydrus_Network"
       exclude: true
-      recursive: true
-      shell: true
   send:
     raw: false
     backup_properties: true
@@ -25,10 +23,8 @@
   datasets:
     - pattern: "shelf/homes"
       recursive: true
-    - pattern: "*/Hydrus_Network"
+    - pattern: "shelf/homes/6414d3de-8970-4231-a0a5-61071538c2fd/Apps/Hydrus_Network"
       exclude: true
-      recursive: true
-      shell: true
   snapshotting:
     type: cron
     cron: "0/5 * * * *"
@@ -48,10 +44,8 @@
   datasets:
     - pattern: "shelf/homes"
       recursive: true
-    - pattern: "*/Hydrus_Network"
+    - pattern: "shelf/homes/6414d3de-8970-4231-a0a5-61071538c2fd/Apps/Hydrus_Network"
       exclude: true
-      recursive: true
-      shell: true
   snapshotting:
     type: cron
     cron: "0 * * * *"
@@ -71,10 +65,8 @@
   datasets:
     - pattern: "shelf/homes"
       recursive: true
-    - pattern: "*/Hydrus_Network"
+    - pattern: "shelf/homes/6414d3de-8970-4231-a0a5-61071538c2fd/Apps/Hydrus_Network"
       exclude: true
-      recursive: true
-      shell: true
   snapshotting:
     type: cron
     cron: "0 4 * * *"
@@ -94,10 +86,8 @@
   datasets:
     - pattern: "shelf/homes"
       recursive: true
-    - pattern: "*/Hydrus_Network"
+    - pattern: "shelf/homes/6414d3de-8970-4231-a0a5-61071538c2fd/Apps/Hydrus_Network"
       exclude: true
-      recursive: true
-      shell: true
   snapshotting:
     type: cron
     cron: "0 4 * * 6"
@@ -117,10 +107,8 @@
   datasets:
     - pattern: "shelf/homes"
       recursive: true
-    - pattern: "*/Hydrus_Network"
+    - pattern: "shelf/homes/6414d3de-8970-4231-a0a5-61071538c2fd/Apps/Hydrus_Network"
       exclude: true
-      recursive: true
-      shell: true
   snapshotting:
     type: cron
     cron: "0 4 28 * *"
