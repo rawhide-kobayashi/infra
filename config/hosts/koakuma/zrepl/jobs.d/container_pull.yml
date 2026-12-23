@@ -6,10 +6,8 @@
     listener_name: "patchouli container source"
     client_identity: "koakuma.gensoukyou.neet.works"
   cron: "11 * * * *"
-  root_fs: "koumakan/backups/patchouli/containerbackup"
+  root_fs: "koumakan/backups/patchouli/containersbackup"
   recv:
-    execpipe:
-    - [ "unzstd" ]
     properties:
       override: {
         "canmount": "off"
