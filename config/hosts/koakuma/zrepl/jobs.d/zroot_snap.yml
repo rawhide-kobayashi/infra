@@ -17,25 +17,6 @@
   pruning:
     concurrency: 1
 
-- name: "zroot snapshots - koakuma - frequently"
-  type: snap
-  datasets:
-    - pattern: "zroot"
-      recursive: true
-  snapshotting:
-    type: cron
-    cron: "0/5 * * * *"
-    prefix: zrepl_frequently_
-    timestamp_format: human
-  pruning:
-    keep:
-      - type: regex
-        negate: true
-        regex: '^zrepl_frequently_.*'
-      - type: last_n
-        regex: '^zrepl_frequently_.*'
-        count: 864
-
 - name: "zroot snapshots - koakuma - hourly"
   type: snap
   datasets:

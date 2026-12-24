@@ -28,9 +28,6 @@
         negate: true
         regex: '^zrepl_.*'
       - type: last_n
-        regex: '^zrepl_frequently_.*'
-        count: 1728
-      - type: last_n
         regex: '^zrepl_hourly_.*'
         count: 336
       - type: last_n

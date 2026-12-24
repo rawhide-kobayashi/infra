@@ -16,25 +16,6 @@
   pruning:
     concurrency: 1
 
-- name: "container snapshots - patchouli - frequently"
-  type: snap
-  datasets:
-    - pattern: "shelf/containers"
-      recursive: true
-  snapshotting:
-    type: cron
-    cron: "0/5 * * * *"
-    prefix: zrepl_frequently_
-    timestamp_format: human
-  pruning:
-    keep:
-      - type: regex
-        negate: true
-        regex: '^zrepl_frequently_.*'
-      - type: last_n
-        regex: '^zrepl_frequently_.*'
-        count: 864
-
 - name: "container snapshots - patchouli - hourly"
   type: snap
   datasets:

@@ -18,27 +18,6 @@
   pruning:
     concurrency: 1
 
-- name: "home snapshots - patchouli - frequently"
-  type: snap
-  datasets:
-    - pattern: "shelf/homes"
-      recursive: true
-    - pattern: "shelf/homes/6414d3de-8970-4231-a0a5-61071538c2fd/Apps/Hydrus_Network"
-      exclude: true
-  snapshotting:
-    type: cron
-    cron: "0/5 * * * *"
-    prefix: zrepl_frequently_
-    timestamp_format: human
-  pruning:
-    keep:
-      - type: regex
-        negate: true
-        regex: '^zrepl_frequently_.*'
-      - type: last_n
-        regex: '^zrepl_frequently_.*'
-        count: 864
-
 - name: "home snapshots - patchouli - hourly"
   type: snap
   datasets:
