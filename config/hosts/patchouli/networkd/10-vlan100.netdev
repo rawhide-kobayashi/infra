@@ -2,5 +2,8 @@
 Name=vlan100
 Kind=vlan
 
+[Link]
+MACAddress=e4:1d:2d:01:1f:c2
+
 [VLAN]
 Id=100
