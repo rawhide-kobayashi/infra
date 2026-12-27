@@ -3,6 +3,7 @@ Name=br0
 
 [Network]
 MACVLAN=mac0
+VLAN=vlan100
 
 [Link]
 RequiredForOnline=no
