@@ -1,0 +1,5 @@
+[Match]
+PermanentMACAddress=24:8a:07:62:21:51
+
+[Network]
+Bond=bond0

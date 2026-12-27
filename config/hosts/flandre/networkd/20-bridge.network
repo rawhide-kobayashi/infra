@@ -3,4 +3,3 @@ Name=bond0
 
 [Network]
 Bridge=br0
-VLAN=vlan100
