@@ -3,3 +3,6 @@ Name=mac0
 
 [Network]
 DHCP=yes
+
+[Link]
+MTUBytes=1500

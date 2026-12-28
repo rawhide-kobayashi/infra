@@ -5,4 +5,5 @@ Name=br0
 MACVLAN=mac0
 
 [Link]
+MTUBytes=9600
 RequiredForOnline=no

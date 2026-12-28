@@ -65,6 +65,12 @@ if ! git diff --quiet @{1} HEAD -- config/hosts/$HOSTNAME/fstab; then
     mount -a
 fi
 
+if ! git diff --quiet @{1} HEAD -- config/hosts/$HOSTNAME/exports; then
+    echo "Copy exports..."
+    install -vm644 config/hosts/$HOSTNAME/exports /etc/exports
+    exportfs -arv
+fi
+
 if ! git diff --quiet @{1} HEAD -- config/hosts/$HOSTNAME/letsencrypt/hooks/deploy/; then
     echo "Copying letsencrypt hooks..."
     rm -rfv /etc/letsencrypt/renewal-hooks/deploy/*
@@ -112,6 +118,13 @@ if ! git diff --quiet @{1} HEAD -- config/hosts/$HOSTNAME/zrepl/; then
     install -vm644 config/hosts/$HOSTNAME/zrepl/jobs.d/* /etc/zrepl/jobs.d/
     install -vm644 config/hosts/$HOSTNAME/zrepl/zrepl.yml /etc/zrepl/zrepl.yml
     systemctl restart zrepl
+fi
+
+if ! git diff --quiet @{1} HEAD -- config/hosts/$HOSTNAME/nfs/; then
+    echo "Install NFS server configuration..."
+    rm -rfv /etc/nfs.conf.d/*
+    install -vm644 config/hosts/$HOSTNAME/nfs/* /etc/nfs.d/
+    systemctl restart nfsv4-server
 fi
 
 if ! git diff --quiet @{1} HEAD -- config/hosts/$HOSTNAME/podman/quadlets/; then

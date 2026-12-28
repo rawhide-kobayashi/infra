@@ -1,0 +1,5 @@
+[Automount]
+Where=/srv/zfs/scratch
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,5 @@
+[Automount]
+Where=/srv/zfs/Media
+
+[Install]
+WantedBy=multi-user.target
