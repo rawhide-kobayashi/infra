@@ -1,9 +1,0 @@
-[Unit]
-Wants=network-online.target
-After=network-online.target
-
-[Mount]
-What=rdma_a.patchouli.gensoukyou.neet.works:/scratch
-Where=/srv/zfs/scratch
-Type=nfs
-Options=vers=4.2,proto=rdma,port=20049,max_connect=16,nconnect=16,hard,noatime
