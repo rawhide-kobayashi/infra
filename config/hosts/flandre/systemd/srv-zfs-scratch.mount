@@ -3,7 +3,7 @@ Wants=network-online.target
 After=network-online.target
 
 [Mount]
-What=rdma.patchouli.gensoukyou.neet.works:/srv/nfs/scratch
+What=rdma.patchouli.gensoukyou.neet.works:/scratch
 Where=/srv/zfs/scratch
 Type=nfs
 Options=vers=4.2,proto=rdma,port=20049,nconnect=16,hard,noatime
