@@ -11,8 +11,7 @@
 #
 # Use `exportfs -arv` to reload.
 
-/srv/nfs rdma.flandre.gensoukyou.neet.works(rw,async,crossmnt,fsid=0,insecure,no_subtree_check,no_root_squash)
-/srv/nfs/fast_scratch rdma.flandre.gensoukyou.neet.works(rw,async,crossmnt,insecure,no_subtree_check,no_root_squash)
-/srv/nfs/super_fast_scratch rdma.flandre.gensoukyou.neet.works(rw,async,crossmnt,insecure,no_subtree_check,no_root_squash)
-/srv/nfs/Media rdma.flandre.gensoukyou.neet.works(rw,async,crossmnt,insecure,no_subtree_check,no_root_squash)
-/srv/nfs/scratch rdma.flandre.gensoukyou.neet.works(rw,async,crossmnt,insecure,no_subtree_check,no_root_squash)
+/srv/nfs/fast_scratch rdma.flandre.gensoukyou.neet.works(rw,async,crossmnt,fsid=0,insecure,no_subtree_check,no_root_squash)
+/srv/nfs/super_fast_scratch rdma.flandre.gensoukyou.neet.works(rw,async,crossmnt,fsid=0,insecure,no_subtree_check,no_root_squash)
+/srv/nfs/Media rdma.flandre.gensoukyou.neet.works(rw,async,crossmnt,fsid=0,insecure,no_subtree_check,no_root_squash)
+/srv/nfs/scratch rdma.flandre.gensoukyou.neet.works(rw,async,crossmnt,fsid=0,insecure,no_subtree_check,no_root_squash)
