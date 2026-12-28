@@ -11,3 +11,7 @@ UUID=2BB2-D7D3          /efi2           vfat            rw,relatime,fmask=0022,d
 /srv/zfs/familyshare                    /srv/smb/familyshare        none rbind,defaults,nofail,x-systemd.requires=zfs-mount.service 0 0
 /srv/zfs/fast_scratch                   /srv/smb/fast_scratch       none rbind,defaults,nofail,x-systemd.requires=zfs-mount.service 0 0
 /srv/zfs/super_fast_scratch             /srv/smb/super_fast_scratch none rbind,defaults,nofail,x-systemd.requires=zfs-mount.service 0 0
+/srv/zfs/Media                          /srv/nfs/Media              none rbind,defaults,nofail,x-systemd.requires=zfs-mount.service 0 0
+/srv/zfs/scratch                        /srv/nfs/scratch            none rbind,defaults,nofail,x-systemd.requires=zfs-mount.service 0 0
+/srv/zfs/fast_scratch                   /srv/nfs/fast_scratch       none rbind,defaults,nofail,x-systemd.requires=zfs-mount.service 0 0
+/srv/zfs/super_fast_scratch             /srv/nfs/super_fast_scratch none rbind,defaults,nofail,x-systemd.requires=zfs-mount.service 0 0
