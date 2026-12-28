@@ -3,3 +3,6 @@ Name=vlan100
 
 [Network]
 Address=10.0.100.2/24
+
+[Link]
+MTUBytes=9600
