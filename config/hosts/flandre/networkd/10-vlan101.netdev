@@ -5,3 +5,4 @@ MACAddress=24:8a:07:62:21:54
 
 [VLAN]
 Id=101
+EgressQOSMaps=0-4 1-4 2-4 3-4 4-4 5-4 6-4 7-4
