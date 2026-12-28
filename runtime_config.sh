@@ -123,7 +123,7 @@ fi
 if ! git diff --quiet @{1} HEAD -- config/hosts/$HOSTNAME/nfs/; then
     echo "Install NFS server configuration..."
     rm -rfv /etc/nfs.conf.d/*
-    install -vm644 config/hosts/$HOSTNAME/nfs/* /etc/nfs.d/
+    install -vm644 config/hosts/$HOSTNAME/nfs/* /etc/nfs.conf.d/
     systemctl restart nfsv4-server
 fi
 
