@@ -6,3 +6,7 @@ Address=10.0.100.1/24
 
 [Link]
 MTUBytes=9600
+
+[TokenBucketFilter]
+Rate=10G
+Burst=2M
