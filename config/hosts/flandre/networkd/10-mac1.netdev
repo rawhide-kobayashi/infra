@@ -1,0 +1,6 @@
+[NetDev]
+Name=mac1
+Kind=macvlan
+
+[MACVLAN]
+Mode=bridge

@@ -1,0 +1,7 @@
+[NetDev]
+Name=vlan101
+Kind=vlan
+MACAddress=e4:1d:2d:01:1f:c3
+
+[VLAN]
+Id=101

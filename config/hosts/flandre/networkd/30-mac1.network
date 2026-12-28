@@ -1,0 +1,8 @@
+[Match]
+Name=mac1
+
+[Network]
+DHCP=yes
+
+[Link]
+MTUBytes=1500

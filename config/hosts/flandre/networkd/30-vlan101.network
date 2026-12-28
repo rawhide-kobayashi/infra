@@ -1,9 +1,8 @@
 [Match]
-Name=bond0
+Name=vlan101
 
 [Network]
-Bridge=br0
-VLAN=vlan100
+Address=10.0.101.2/24
 
 [Link]
 MTUBytes=9600

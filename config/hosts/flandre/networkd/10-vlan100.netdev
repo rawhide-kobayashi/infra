@@ -1,6 +1,7 @@
 [NetDev]
 Name=vlan100
 Kind=vlan
+MACAddress=24:8a:07:62:21:53
 
 [VLAN]
 Id=100

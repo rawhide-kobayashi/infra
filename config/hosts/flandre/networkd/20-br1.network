@@ -1,0 +1,9 @@
+[Match]
+Name=br1
+
+[Network]
+MACVLAN=mac1
+
+[Link]
+MTUBytes=9600
+RequiredForOnline=no

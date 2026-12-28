@@ -2,4 +2,8 @@
 PermanentMACAddress=24:8a:07:62:21:50
 
 [Network]
-Bond=bond0
+Bridge=br0
+VLAN=vlan100
+
+[Link]
+MTUBytes=9600
