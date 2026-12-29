@@ -68,7 +68,6 @@ fi
 if ! git diff --quiet @{1} HEAD -- config/hosts/$HOSTNAME/hosts; then
     echo "Copy hosts..."
     install -vm644 config/hosts/$HOSTNAME/hosts /etc/hosts
-    mount -a
 fi
 
 if ! git diff --quiet @{1} HEAD -- config/hosts/$HOSTNAME/exports; then
