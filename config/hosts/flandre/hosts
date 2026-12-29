@@ -1,0 +1,9 @@
+# Static table lookup for hostnames.
+# See hosts(5) for details.
+127.0.0.1        localhost
+::1              localhost
+
+10.0.100.1 rdma_a.patchouli.gensoukyou.neet.works
+10.0.100.2 rdma_b.patchouli.gensoukyou.neet.works
+10.0.101.1 rdma_a.flandre.gensoukyou.neet.works
+10.0.101.2 rdma_b.flandre.gensoukyou.neet.works

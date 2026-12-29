@@ -1,5 +1,15 @@
 # /dev/sda1
-UUID=3B39-377E          /efi            vfat            rw,relatime,fmask=0022,dmask=0022,codepage=437,iocharset=ascii,shortname=mixed,utf8,errors=remount-ro   0 2
+UUID=3B39-377E                                             /efi                        vfat rw,relatime,fmask=0022,dmask=0022,codepage=437,iocharset=ascii,shortname=mixed,utf8,errors=remount-ro   0 2
  
 # /dev/sdb1
-UUID=3AA1-4D91          /efi2           vfat            rw,relatime,fmask=0022,dmask=0022,codepage=437,iocharset=ascii,shortname=mixed,utf8,errors=remount-ro   0 2
+UUID=3AA1-4D91                                             /efi2                       vfat rw,relatime,fmask=0022,dmask=0022,codepage=437,iocharset=ascii,shortname=mixed,utf8,errors=remount-ro   0 2
+
+rdma_a.patchouli.gensoukyou.neet.works:/scratch            /srv/zfs/scratch            nfs  vers=4.2,proto=rdma,nconnect=8,max_connect=16,async,rw,hard,_netdev,nofail 0 0
+rdma_a.patchouli.gensoukyou.neet.works:/fast_scratch       /srv/zfs/fast_scratch       nfs  vers=4.2,proto=rdma,nconnect=8,max_connect=16,async,rw,hard,_netdev,nofail 0 0
+rdma_a.patchouli.gensoukyou.neet.works:/super_fast_scratch /srv/zfs/super_fast_scratch nfs  vers=4.2,proto=rdma,nconnect=8,max_connect=16,async,rw,hard,_netdev,nofail 0 0
+rdma_a.patchouli.gensoukyou.neet.works:/Media              /srv/zfs/Media              nfs  vers=4.2,proto=rdma,nconnect=8,max_connect=16,async,rw,hard,_netdev,nofail 0 0
+
+rdma_b.patchouli.gensoukyou.neet.works:/scratch            /srv/zfs/scratch            nfs  vers=4.2,proto=rdma,nconnect=8,max_connect=16,async,rw,hard,_netdev,nofail 0 0
+rdma_b.patchouli.gensoukyou.neet.works:/fast_scratch       /srv/zfs/fast_scratch       nfs  vers=4.2,proto=rdma,nconnect=8,max_connect=16,async,rw,hard,_netdev,nofail 0 0
+rdma_b.patchouli.gensoukyou.neet.works:/super_fast_scratch /srv/zfs/super_fast_scratch nfs  vers=4.2,proto=rdma,nconnect=8,max_connect=16,async,rw,hard,_netdev,nofail 0 0
+rdma_b.patchouli.gensoukyou.neet.works:/Media              /srv/zfs/Media              nfs  vers=4.2,proto=rdma,nconnect=8,max_connect=16,async,rw,hard,_netdev,nofail 0 0
