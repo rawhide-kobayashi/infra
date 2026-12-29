@@ -11,13 +11,13 @@
 #
 # Use `exportfs -arv` to reload.
 
-/srv/nfs                    rdma-a.flandre.gensoukyou.neet.works(rw,async,crossmnt,fsid=0,insecure,no_subtree_check,no_root_squash)
-/srv/nfs                    rdma-b.flandre.gensoukyou.neet.works(rw,async,crossmnt,fsid=0,insecure,no_subtree_check,no_root_squash)
-/srv/nfs/fast_scratch       rdma-a.flandre.gensoukyou.neet.works(rw,async,crossmnt,insecure,no_subtree_check,no_root_squash)
-/srv/nfs/fast_scratch       rdma-b.flandre.gensoukyou.neet.works(rw,async,crossmnt,insecure,no_subtree_check,no_root_squash)
-/srv/nfs/super_fast_scratch rdma-a.flandre.gensoukyou.neet.works(rw,async,crossmnt,insecure,no_subtree_check,no_root_squash)
-/srv/nfs/super_fast_scratch rdma-b.flandre.gensoukyou.neet.works(rw,async,crossmnt,insecure,no_subtree_check,no_root_squash)
-/srv/nfs/Media              rdma-a.flandre.gensoukyou.neet.works(rw,async,crossmnt,insecure,no_subtree_check,no_root_squash)
-/srv/nfs/Media              rdma-b.flandre.gensoukyou.neet.works(rw,async,crossmnt,insecure,no_subtree_check,no_root_squash)
-/srv/nfs/scratch            rdma-a.flandre.gensoukyou.neet.works(rw,async,crossmnt,insecure,no_subtree_check,no_root_squash)
-/srv/nfs/scratch            rdma-b.flandre.gensoukyou.neet.works(rw,async,crossmnt,insecure,no_subtree_check,no_root_squash)
+/srv/nfs                    10.0.100.2(rw,async,crossmnt,fsid=0,insecure,no_subtree_check,no_root_squash)
+/srv/nfs                    10.0.101.2(rw,async,crossmnt,fsid=0,insecure,no_subtree_check,no_root_squash)
+/srv/nfs/fast_scratch       10.0.100.2(rw,async,crossmnt,insecure,no_subtree_check,no_root_squash)
+/srv/nfs/fast_scratch       10.0.101.2(rw,async,crossmnt,insecure,no_subtree_check,no_root_squash)
+/srv/nfs/super_fast_scratch 10.0.100.2(rw,async,crossmnt,insecure,no_subtree_check,no_root_squash)
+/srv/nfs/super_fast_scratch 10.0.101.2(rw,async,crossmnt,insecure,no_subtree_check,no_root_squash)
+/srv/nfs/Media              10.0.100.2(rw,async,crossmnt,insecure,no_subtree_check,no_root_squash)
+/srv/nfs/Media              10.0.101.2(rw,async,crossmnt,insecure,no_subtree_check,no_root_squash)
+/srv/nfs/scratch            10.0.100.2(rw,async,crossmnt,insecure,no_subtree_check,no_root_squash)
+/srv/nfs/scratch            10.0.101.2(rw,async,crossmnt,insecure,no_subtree_check,no_root_squash)
