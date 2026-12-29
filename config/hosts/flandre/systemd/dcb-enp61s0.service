@@ -1,0 +1,19 @@
+[Unit]
+Description=Mount NFS Stuff
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/mount -t nfs -o vers=4.2,proto=rdma,nconnect=8,max_connect=16,hard rdma-a.patchouli.gensoukyou.neet.works:/scratch            /srv/zfs/scratch           
+ExecStart=/usr/bin/mount -t nfs -o vers=4.2,proto=rdma,nconnect=8,max_connect=16,hard rdma-a.patchouli.gensoukyou.neet.works:/fast_scratch       /srv/zfs/fast_scratch      
+ExecStart=/usr/bin/mount -t nfs -o vers=4.2,proto=rdma,nconnect=8,max_connect=16,hard rdma-a.patchouli.gensoukyou.neet.works:/super_fast_scratch /srv/zfs/super_fast_scratch
+ExecStart=/usr/bin/mount -t nfs -o vers=4.2,proto=rdma,nconnect=8,max_connect=16,hard rdma-a.patchouli.gensoukyou.neet.works:/Media              /srv/zfs/Media             
+ExecStart=/usr/bin/mount -t nfs -o vers=4.2,proto=rdma,nconnect=8,max_connect=16,hard rdma-b.patchouli.gensoukyou.neet.works:/scratch            /srv/zfs/scratch           
+ExecStart=/usr/bin/mount -t nfs -o vers=4.2,proto=rdma,nconnect=8,max_connect=16,hard rdma-b.patchouli.gensoukyou.neet.works:/fast_scratch       /srv/zfs/fast_scratch      
+ExecStart=/usr/bin/mount -t nfs -o vers=4.2,proto=rdma,nconnect=8,max_connect=16,hard rdma-b.patchouli.gensoukyou.neet.works:/super_fast_scratch /srv/zfs/super_fast_scratch
+ExecStart=/usr/bin/mount -t nfs -o vers=4.2,proto=rdma,nconnect=8,max_connect=16,hard rdma-b.patchouli.gensoukyou.neet.works:/Media              /srv/zfs/Media             
+
+[Install]
+WantedBy=multi-user.target
