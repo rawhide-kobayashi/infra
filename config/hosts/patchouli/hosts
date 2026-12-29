@@ -4,6 +4,6 @@
 ::1              localhost
 
 10.0.100.1 rdma-a.patchouli.gensoukyou.neet.works
-10.0.100.2 rdma-b.patchouli.gensoukyou.neet.works
-10.0.101.1 rdma-a.flandre.gensoukyou.neet.works
+10.0.101.1 rdma-b.patchouli.gensoukyou.neet.works
+10.0.100.2 rdma-a.flandre.gensoukyou.neet.works
 10.0.101.2 rdma-b.flandre.gensoukyou.neet.works
