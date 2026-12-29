@@ -61,13 +61,13 @@ fi
 
 if ! git diff --quiet @{1} HEAD -- config/hosts/$HOSTNAME/fstab; then
     echo "Copy fstab..."
-    install -vm644 config/$HOSTNAME/fstab /etc/fstab
+    install -vm644 config/hosts/$HOSTNAME/fstab /etc/fstab
     mount -a
 fi
 
 if ! git diff --quiet @{1} HEAD -- config/hosts/$HOSTNAME/hosts; then
     echo "Copy hosts..."
-    install -vm644 config/$HOSTNAME/hosts /etc/hosts
+    install -vm644 config/hosts/$HOSTNAME/hosts /etc/hosts
 fi
 
 if ! git diff --quiet @{1} HEAD -- config/hosts/$HOSTNAME/exports; then
