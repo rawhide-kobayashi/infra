@@ -10,14 +10,14 @@ ExecStart=/usr/bin/mount -t nfs -o vers=4.2,proto=rdma,nconnect=8,max_connect=16
 ExecStart=/usr/bin/mount -t nfs -o vers=4.2,proto=rdma,nconnect=8,max_connect=16,hard 10.0.102.1:/fast_scratch       /srv/zfs/fast_scratch      
 ExecStart=/usr/bin/mount -t nfs -o vers=4.2,proto=rdma,nconnect=8,max_connect=16,hard 10.0.102.1:/super_fast_scratch /srv/zfs/super_fast_scratch
 ExecStart=/usr/bin/mount -t nfs -o vers=4.2,proto=rdma,nconnect=8,max_connect=16,hard 10.0.102.1:/Media              /srv/zfs/Media             
-ExecStart=/usr/bin/mount -t nfs -o vers=4.2,proto=rdma,nconnect=8,max_connect=16,hard 10.0.101.1:/scratch            /srv/zfs/scratch           
-ExecStart=/usr/bin/mount -t nfs -o vers=4.2,proto=rdma,nconnect=8,max_connect=16,hard 10.0.101.1:/fast_scratch       /srv/zfs/fast_scratch      
-ExecStart=/usr/bin/mount -t nfs -o vers=4.2,proto=rdma,nconnect=8,max_connect=16,hard 10.0.101.1:/super_fast_scratch /srv/zfs/super_fast_scratch
-ExecStart=/usr/bin/mount -t nfs -o vers=4.2,proto=rdma,nconnect=8,max_connect=16,hard 10.0.101.1:/Media              /srv/zfs/Media             
-ExecStart=/usr/bin/mount -t nfs -o vers=4.2,proto=rdma,nconnect=8,max_connect=16,hard 10.0.100.1:/scratch            /srv/zfs/scratch           
-ExecStart=/usr/bin/mount -t nfs -o vers=4.2,proto=rdma,nconnect=8,max_connect=16,hard 10.0.100.1:/fast_scratch       /srv/zfs/fast_scratch      
-ExecStart=/usr/bin/mount -t nfs -o vers=4.2,proto=rdma,nconnect=8,max_connect=16,hard 10.0.100.1:/super_fast_scratch /srv/zfs/super_fast_scratch
-ExecStart=/usr/bin/mount -t nfs -o vers=4.2,proto=rdma,nconnect=8,max_connect=16,hard 10.0.100.1:/Media              /srv/zfs/Media    
+ExecStart=/usr/bin/mount -t nfs -o vers=4.2,proto=rdma,nconnect=2,max_connect=16,hard 10.0.101.1:/scratch            /srv/zfs/scratch           
+ExecStart=/usr/bin/mount -t nfs -o vers=4.2,proto=rdma,nconnect=2,max_connect=16,hard 10.0.101.1:/fast_scratch       /srv/zfs/fast_scratch      
+ExecStart=/usr/bin/mount -t nfs -o vers=4.2,proto=rdma,nconnect=2,max_connect=16,hard 10.0.101.1:/super_fast_scratch /srv/zfs/super_fast_scratch
+ExecStart=/usr/bin/mount -t nfs -o vers=4.2,proto=rdma,nconnect=2,max_connect=16,hard 10.0.101.1:/Media              /srv/zfs/Media             
+ExecStart=/usr/bin/mount -t nfs -o vers=4.2,proto=rdma,nconnect=2,max_connect=16,hard 10.0.100.1:/scratch            /srv/zfs/scratch           
+ExecStart=/usr/bin/mount -t nfs -o vers=4.2,proto=rdma,nconnect=2,max_connect=16,hard 10.0.100.1:/fast_scratch       /srv/zfs/fast_scratch      
+ExecStart=/usr/bin/mount -t nfs -o vers=4.2,proto=rdma,nconnect=2,max_connect=16,hard 10.0.100.1:/super_fast_scratch /srv/zfs/super_fast_scratch
+ExecStart=/usr/bin/mount -t nfs -o vers=4.2,proto=rdma,nconnect=2,max_connect=16,hard 10.0.100.1:/Media              /srv/zfs/Media    
 
 [Install]
 WantedBy=multi-user.target
