@@ -1,0 +1,9 @@
+[Match]
+MACAddress=e4:1d:2d:71:71:e1
+
+[Network]
+Address=10.0.102.2/24
+ConfigureWithoutCarrier=true
+
+[Link]
+MTUBytes=9900
